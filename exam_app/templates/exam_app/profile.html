@@ -1,0 +1,100 @@
+{% extends 'exam_app/base.html' %}
+{% load static %}
+{% block title %}Личный кабинет | Пассажирам.РФ{% endblock %}
+
+{% block content %}
+<section>
+    <div class="container fade-in">
+        <h2 style="color:#7B1216; font-weight:200;">Личный кабинет: {{ user.profile.fio }}</h2>
+        
+        <!-- Слайдер -->
+        <div class="slider-container" style="position:relative; max-width:800px; margin: 0 auto 40px; overflow:hidden; border-radius:8px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+            <div class="slides" style="display:flex; transition: transform 0.5s ease-in-out;">
+                <img src="{% static 'exam_app/images/slider1.jpg' %}" style="width:100%; flex-shrink:0; object-fit:cover; height:400px;" alt="Слайд 1">
+                <img src="{% static 'exam_app/images/slider2.jpg' %}" style="width:100%; flex-shrink:0; object-fit:cover; height:400px;" alt="Слайд 2">
+                <img src="{% static 'exam_app/images/slider3.jpg' %}" style="width:100%; flex-shrink:0; object-fit:cover; height:400px;" alt="Слайд 3">
+                <img src="{% static 'exam_app/images/slider4.jpg' %}" style="width:100%; flex-shrink:0; object-fit:cover; height:400px;" alt="Слайд 4">
+            </div>
+            <button class="slider-btn prev-btn" style="position:absolute; top:50%; left:10px; transform:translateY(-50%); background:rgba(255,255,255,0.7); border:none; padding:10px 15px; cursor:pointer; font-size:24px; border-radius:4px;">&#10094;</button>
+            <button class="slider-btn next-btn" style="position:absolute; top:50%; right:10px; transform:translateY(-50%); background:rgba(255,255,255,0.7); border:none; padding:10px 15px; cursor:pointer; font-size:24px; border-radius:4px;">&#10095;</button>
+        </div>
+
+        <h2 style="margin-top:40px;">История заявок</h2>
+        <div class="reviews" style="display:flex; flex-direction:column; gap:20px;">
+            {% for req in requests %}
+                <div class="review-item fade-in" style="background:#fff; border: 1px solid #ddd; padding:20px; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.05);">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h3 style="margin:0; font-size:22px;">{{ req.transport.name }}</h3>
+                        <span style="padding:5px 10px; border-radius:4px; font-weight:bold; 
+                            {% if req.status == 'new' %}background:#e3f2fd; color:#1565c0;
+                            {% elif req.status == 'in_process' %}background:#fff3e0; color:#e65100;
+                            {% else %}background:#e8f5e9; color:#2e7d32;{% endif %}">
+                            {{ req.get_status_display }}
+                        </span>
+                    </div>
+                    <p style="margin:10px 0;"><strong>Дата старта:</strong> {{ req.start_date|date:"d.m.Y" }} | <strong>Оплата:</strong> {{ req.get_payment_method_display }}</p>
+                    <p style="margin:10px 0; color:#777; font-size:16px;">Создана: {{ req.created_at|date:"d.m.Y H:i" }}</p>
+                    
+                    <hr style="border:none; border-top:1px solid #eee; margin:15px 0;">
+                    
+                    {% if req.status == 'finished' %}
+                        {% if not req.has_review %}
+                            <form method="post" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+                                {% csrf_token %}
+                                <input type="hidden" name="booking_id" value="{{ req.id }}">
+                                <div>
+                                    <label>Оценка:</label>
+                                    {{ review_form.mark }}
+                                </div>
+                                <div>
+                                    <label>Ваш отзыв:</label>
+                                    {{ review_form.text }}
+                                </div>
+                                <button type="submit" class="call btn-animated" style="height:40px; font-size:18px; width:200px;">Оставить отзыв</button>
+                            </form>
+                        {% else %}
+                            <div style="background:#f9f9f9; padding:15px; border-left:4px solid #7B1216; border-radius:4px;">
+                                <strong>Ваш отзыв ({{ req.review.get_mark_display }}):</strong>
+                                <p style="margin-top:5px; font-style:italic;">"{{ req.review.text }}"</p>
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <p style="color:#777; font-size:16px;">Возможность оставить отзыв появится после завершения обучения.</p>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p>У вас пока нет заявок. <a href="{% url 'home' %}#booking" style="color:#7B1216;">Оформить заявку</a>.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const slides = document.querySelector('.slides');
+        const slideCount = document.querySelectorAll('.slides img').length;
+        let currentIndex = 0;
+
+        function updateSlider() {
+            slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slideCount;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+            updateSlider();
+        }
+
+        document.querySelector('.next-btn').addEventListener('click', nextSlide);
+        document.querySelector('.prev-btn').addEventListener('click', prevSlide);
+
+        setInterval(nextSlide, 3000);
+    });
+</script>
+{% endblock %}

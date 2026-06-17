@@ -1,0 +1,81 @@
+{% extends 'exam_app/base.html' %}
+{% block title %}Панель администратора | Пассажирам.РФ{% endblock %}
+
+{% block content %}
+<section>
+    <div class="container fade-in">
+        <h2 style="color:#7B1216; font-weight:200;">Панель администратора</h2>
+
+        <!-- Фильтры и сортировка -->
+        <div style="background:#f9f9f9; padding:20px; border-radius:8px; margin-bottom:30px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+            <form method="get" style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-end;">
+                {% for field in filter_form %}
+                    <div style="display:flex; flex-direction:column; gap:5px;">
+                        <label style="color:#777;">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="call btn-animated" style="height:44px; padding:0 20px; font-size:16px; width:auto; border-radius:8px;">Применить</button>
+                <a href="{% url 'admin_panel' %}" style="padding:10px 20px; border:1px solid #7B1216; color:#7B1216; text-decoration:none; border-radius:8px;">Сбросить</a>
+            </form>
+        </div>
+
+        <!-- Список заявок -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+            {% for req in requests %}
+                <div class="review-item fade-in" style="background:#fff; border: 1px solid #ddd; padding:20px; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.05);">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <h3 style="margin:0; font-size:22px;">{{ req.transport.name }} - Заявка #{{ req.id }}</h3>
+                            <p style="margin:5px 0 0; color:#555;">Пассажир: <strong>{{ req.passenger.fio }}</strong> ({{ req.passenger.phone }})</p>
+                        </div>
+                        <span style="padding:5px 10px; border-radius:4px; font-weight:bold; 
+                            {% if req.status == 'new' %}background:#e3f2fd; color:#1565c0;
+                            {% elif req.status == 'in_process' %}background:#fff3e0; color:#e65100;
+                            {% else %}background:#e8f5e9; color:#2e7d32;{% endif %}">
+                            {{ req.get_status_display }}
+                        </span>
+                    </div>
+                    
+                    <p style="margin:10px 0;"><strong>Дата старта:</strong> {{ req.start_date|date:"d.m.Y" }} | <strong>Способ оплаты:</strong> {{ req.get_payment_method_display }}</p>
+                    <p style="margin:10px 0; color:#777; font-size:14px;">Создана: {{ req.created_at|date:"d.m.Y H:i" }}</p>
+
+                    <hr style="border:none; border-top:1px solid #eee; margin:15px 0;">
+
+                    <!-- Форма обновления статуса -->
+                    <form method="post" style="display:flex; gap:10px; align-items:center;">
+                        {% csrf_token %}
+                        <input type="hidden" name="booking_id" value="{{ req.id }}">
+                        <label>Изменить статус:</label>
+                        <select name="status" class="input select" style="width:200px;">
+                            <option value="new" {% if req.status == 'new' %}selected{% endif %}>Новая</option>
+                            <option value="in_process" {% if req.status == 'in_process' %}selected{% endif %}>Идет обучение</option>
+                            <option value="finished" {% if req.status == 'finished' %}selected{% endif %}>Обучение завершено</option>
+                        </select>
+                        <button type="submit" class="call btn-animated" style="height:44px; padding:0 20px; font-size:16px; width:auto; border-radius:8px;">Сохранить</button>
+                    </form>
+                </div>
+            {% empty %}
+                <p>Заявок по заданным критериям не найдено.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Постраничная навигация (Пагинация) -->
+        {% if requests.has_other_pages %}
+        <div style="margin-top: 40px; display: flex; justify-content: center; gap: 10px;">
+            {% if requests.has_previous %}
+                <a href="?page={{ requests.previous_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.sort_by %}&sort_by={{ request.GET.sort_by }}{% endif %}" style="padding: 10px 15px; border: 1px solid #7B1216; color: #7B1216; text-decoration: none; border-radius: 4px;">&laquo; Назад</a>
+            {% endif %}
+            
+            <span style="padding: 10px 15px; background: #7B1216; color: white; border-radius: 4px;">
+                Страница {{ requests.number }} из {{ requests.paginator.num_pages }}
+            </span>
+            
+            {% if requests.has_next %}
+                <a href="?page={{ requests.next_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.sort_by %}&sort_by={{ request.GET.sort_by }}{% endif %}" style="padding: 10px 15px; border: 1px solid #7B1216; color: #7B1216; text-decoration: none; border-radius: 4px;">Вперед &raquo;</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

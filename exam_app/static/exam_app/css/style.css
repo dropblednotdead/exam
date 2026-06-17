@@ -1,0 +1,306 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.a:focus {
+    border: none;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  color: #111;
+  line-height: 1.5;
+}
+
+.alert-success {
+    color: #7B1216;
+    font-size: 24px;
+    margin-top: 5%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+.menu-toggle {
+    display: none;
+}
+.header {
+    background: #fff;
+    padding: 16px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.logo {
+    font-size: 40px;
+    font-weight: bold;
+    font-style: italic;
+    z-index: 1001;
+}
+
+.logo span {
+    color: #7B1216;
+}
+
+.nav a,
+.account-links a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #7B1216;
+    font-size: 18px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav a:hover,
+.account-links a:hover {
+    color: #500a0d;
+}
+
+.account-links .btn {
+    background: #7B1216;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+}
+
+.account-links .btn:hover {
+    background: #500a0d;
+    color: white;
+}
+
+/* Мобильное меню */
+ /* Исправленные стили для меню */
+ .mobile-menu {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px 0;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    transform: translateY(-175%);
+    transition: transform 0.3s ease;
+    z-index: 999;
+  }
+  
+  .header.active .mobile-menu {
+    transform: translateY(0);
+  }
+  
+  .mobile-menu .nav,
+  .mobile-menu .account-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .mobile-menu a {
+    font-size: 20px;
+  }
+
+.hero {
+  background: center/cover no-repeat;
+  padding: 40px 0;
+}
+
+.hero-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-text {
+  flex: 1 1 40%;
+  min-width: 280px;
+}
+
+.hero-text h1 {
+  font-size: 42px;
+  font-weight: 100;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.hero-text strong {
+  color: #7B1216;
+  font-size: 64px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.hero-text p {
+  margin-bottom: 20px;
+  color: silver;
+}
+
+.hero-img {
+  flex: 1 1 50%;
+  text-align: center;
+}
+
+.hero-img img {
+  max-width: 100%;
+  height: auto;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 65px;
+  border: 2px solid #7B1216;
+  color: #7B1216;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: 0.3s;
+  font-size: 24px;
+}
+
+.btn:hover {
+  background: #7B1216;
+  color: #fff;
+}
+
+@media (max-width: 992px) {
+    /* Скрываем десктопное меню на мобильных */
+    .nav:not(.mobile-menu .nav),
+    .account-links:not(.mobile-menu .account-links) {
+        display: none;
+    }
+    .advImgWrapper * {
+        display: none;
+    }
+    .advImgWrapper {
+        display: none;
+        width: 0;
+    }
+    .calling {
+        width: 100%;
+        padding: 5%;
+    }
+    section h2 {
+        font-size: 32px;
+    }
+    .feature-text h3 {
+        font-size: 20px;
+    }
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+    .parameters {
+        width: 100%;
+    }
+    .parameters input {
+        width: 100%;
+    }
+    .advText {
+        letter-spacing: normal;
+        width: 100%;
+        font-size: 15px;
+    }
+    /* Показываем кнопку меню */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 30px;
+        height: 30px;
+        margin-right: 20px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 1001;
+    }
+    
+    .menu-toggle span {
+        width: 100%;
+        height: 3px;
+        background: #7B1216;
+        transition: all 0.3s linear;
+        position: relative;
+        transform-origin: center;
+    }
+    
+    /* Анимация бургер-иконки */
+    .header.active .menu-toggle span:nth-child(1) {
+        transform: rotate(45deg) translate(7px, 9px);
+    }
+    
+    .header.active .menu-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .header.active .menu-toggle span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+    }
+    
+    /* Мобильное меню */
+    .mobile-menu {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        background: white;
+        padding: 20px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        transform: translateY(-150%);
+        transition: transform 0.3s ease;
+        z-index: 999;
+    }
+    
+    .header.active .mobile-menu {
+        transform: translateY(0);
+    }
+    
+    .mobile-menu .nav,
+    .mobile-menu .account-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .mobile-menu a {
+        font-size: 20px;
+    }
+    
+    /* Запрещаем скролл при открытом меню */
+    body.menu-open {
+        overflow: hidden;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 576px) {
+    .hero-text strong {
+        font-size: 40px;
+      }
+      .hero-text h1 {
+        font-size: 32px;
+      }
+      
+    .logo {
+        font-size: 32px;
+    }
+    
+    .mobile-menu {
+        top: 70px;
+    }
+}

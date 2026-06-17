@@ -1,0 +1,443 @@
+        /* Секции */
+        section {
+            width: 100%;
+            padding: 50px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        section h2 {
+            font-size: 3rem;
+            font-weight: 200;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        /* Блок преимуществ */
+        .features {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .feature-item {
+            flex: 1 1 calc(50% - 15px);
+            min-width: 300px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden; /* Важно! */
+        }
+        .feature-text {
+            display: flex;
+            justify-content: space-between;
+            flex-direction: row;
+            align-items: center;
+            margin-top: 5%;
+        }
+        .feature-text a {
+            color: #7B1216;
+            font-size: 18px;
+        }
+        .feature-text a::after {
+            content: "→";
+            text-decoration: none;
+        }
+        .feature-text h3 {
+            font-size: 28px;
+        }
+        .feature-img {
+            width: 100%;
+            height: 450px; /* Фиксированная высота */
+            margin-bottom: 15px;
+            border-radius: 4px;
+            overflow: hidden; /* Важно! */
+        }
+        
+        .feature-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Кадрирует изображение */
+            object-position: center;
+            transition: transform 0.3s; /* Для эффекта при наведении */
+        }
+        
+        /* Эффект при наведении */
+        .feature-item:hover .feature-img img {
+            transform: scale(1.05);
+        }
+        .full-price {
+            margin-top: 5%;
+            width: 100%;
+            text-align: center;
+            font-size: 25px;
+        }
+        /* Статистика */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        
+        /* Отзывы */
+        .reviews {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            font-size: 24px;
+            color: black;
+        }
+        
+        .review-item {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .review-item p strong {
+            color: #7B1216;
+        }
+        .rev::after, .rev::before {
+            content: '"';
+            font-size: 35px;
+            color: #7B1216;
+        }
+        
+        /* Футер */
+        footer {
+            background: url('..//images/Group\ 108\ \(1\).png');
+            background-size: cover;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .contact-info {
+            margin-top: 20px;
+        }
+        footer .container h2 {
+            font-size: 40px;
+        }
+        
+
+
+/* преимущества */
+.advantages {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    margin-bottom: 5%;
+    width: 100%;
+}
+
+.advChild {
+    display: flex;
+    align-items: center;
+    background: #f1f1f1;
+    border-radius: 17px;
+    margin-bottom: 3%;
+    font-size: 25px;
+    color: #777;
+    letter-spacing: 1px;
+    padding: 0.75% 1.5%;
+    font-weight: 200;
+    height: 10vh;
+    box-sizing: border-box;
+}
+
+.advImgWrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    align-items: center;
+    height: 100%;
+    padding-right: 1rem;
+}
+
+.advImgWrapper img {
+    height: 100%;
+    object-fit: contain;
+}
+
+.advChild:nth-child(3) .advImgWrapper img,
+.advChild:nth-child(4) .advImgWrapper img,
+.advChild:nth-child(5) .advImgWrapper img {
+    height: 75%;
+}
+
+.advText {
+    white-space: nowrap;
+    font-size: 20px;
+}
+
+
+
+/* Основные стили формы */
+.calling-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+.calling {
+    border-radius: 34px;
+    padding: 1.5%;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    width: 90%;
+}
+
+.calling h3 {
+    color: #7B1216;
+    font-weight: 200;
+    letter-spacing: 1px;
+    font-size: 28px;
+}
+
+.calling h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.calling p {
+    color: #777;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* Форма */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.parameters {
+    display: flex;
+    flex-wrap: wrap;
+    width: 60%;
+    gap: 20px;
+}
+
+.parameters input {
+    flex: 1;
+    min-width: 300px;
+    border-radius: 9px;
+    border: 1.8px solid #777;
+    color: #777;
+    font-size: 22px;
+    font-weight: 400;
+    padding: 10px 15px;
+}
+
+/* Кнопка */
+.call {
+    background: #7B1216;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    width: 100%;
+    height: 60px;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.call:hover {
+    background: none;
+    color: #7B1216;
+    border: 2.4px solid #7B1216;
+}
+
+
+/* статистика */
+.success {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 40px;
+}
+
+.success-child {
+    color: #7B1216;
+    font-size: 28px;
+    text-transform: uppercase;
+    margin-bottom: 8%;
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.1;
+    font-family: 'Inter Bold', sans-serif;
+    flex: 1;
+    min-width: 200px;
+}
+
+.num {
+    font-size: 70px;
+    font-family: 'Inter Bold', sans-serif;
+}
+
+.lower-text {
+    font-size: 22px;
+    font-weight: 300;
+    text-transform: lowercase;
+    display: inline-block;
+}
+
+.arrow {
+    font-size: 78px;
+}
+
+/* Порядок элементов для адаптива */
+@media (max-width: 1199px) {
+    .advChild {
+        width: 48%;
+        margin-bottom: 2%;
+    }
+    
+    .adv-child-1 { order: 1; }
+    .adv-child-2 { order: 3; }
+    .adv-child-3 { order: 4; }
+    .adv-child-4 { order: 5; }
+    .adv-child-5 { order: 4; }
+    .adv-child-6 { order: 2; }
+
+    .success {
+        width: 100%;
+    }
+    
+    /* Порядок элементов как в оригинале */
+    .success-child-1 { order: 1; }
+    .success-child-2 { order: 1; }
+    .success-child-3 { order: 3; }
+    .success-child-4 { order: 3; }
+    .success-child-5 { order: 2; }
+
+    .success {
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    
+    .success-child {
+        margin-bottom: 0;
+        flex: 0 1 auto;
+    }
+    .features, .stats, .reviews {
+        grid-template-columns: 1fr;
+    }
+    .feature-item {
+        flex: 1 1 100%; /* На мобильных - 1 колонка */
+    }
+    /* Порядок элементов как в оригинале */
+}
+
+@media (min-width: 1200px) {
+    .calling {
+        width: 70%;
+        padding: 30px 20px;
+    }
+    
+    .parameters {
+        flex-direction: column;
+    }
+    
+    .parameters input {
+        width: 100%;
+    }
+    
+    .success {
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    
+    .success-child {
+        margin-bottom: 0;
+        flex: 0 1 auto;
+    }
+
+    .adv-child-1 { order: 1; }
+    .adv-child-2 { order: 2; }
+    .adv-child-3 { order: 2; }
+    .adv-child-4 { order: 4; }
+    .adv-child-5 { order: 5; }
+    .adv-child-6 { order: 5; }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 576px) {
+    .advChild {
+        width: 100%;
+        font-size: 20px;
+        height: auto;
+        padding: 15px;
+    }
+    
+    .success-child {
+        min-width: 100%;
+    }
+    
+    .num {
+        font-size: 80px;
+    }
+    
+    .lower-text {
+        font-size: 24px;
+    }
+}
+
+.third-block h2 {
+    margin-bottom: 7%;
+}
+
+.reverse {
+    height: 3vh;
+}
+
+
+        /* Адаптив */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            header h2 {
+                font-size: 1.4rem;
+            }
+            
+            section {
+                padding: 30px 0;
+            }
+            
+            .features, .stats, .reviews {
+                grid-template-columns: 1fr;
+            }
+            .feature-item {
+                flex: 1 1 100%; /* На мобильных - 1 колонка */
+            }
+            .calling h3 {
+                font-size: 24px;
+            }
+            
+            .call {
+                font-size: 24px;
+                height: 60px;
+            }
+        }

@@ -1,0 +1,27 @@
+.pagination {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 3%;
+}
+.pagination li {
+    list-style-type: none;
+    background: #7B1216;
+    border-radius: 5px;
+    padding: 15px 20px;
+}
+.pagination li:hover {
+    border: 2px solid #7B1216;
+    background: none;
+    color: #7B1216;
+}
+
+.pagination a {
+    font-size: 18px;
+    color: white;
+    text-decoration: none;
+    margin: 2%;
+}
+.pagination a:hover {
+    color: #7B1216;
+}

@@ -1,0 +1,94 @@
+{% extends 'exam_app/base.html' %}
+{% load static %}
+
+{% block title %}Главная | Пассажирам.РФ{% endblock %}
+
+{% block content %}
+<section class="first-block">
+    <div class="container">
+        <h2>Запишитесь на обучение вождению</h2>
+        <div class="features">
+            <div class="feature-item fade-in">
+                <div class="feature-img">
+                    <img src="{% static 'exam_app/images/bus.jpg' %}" alt="Автобус">
+                </div>
+                <div class="feature-text">
+                    <h3>Автобус</h3>
+                    <a href="#booking">Подробнее</a>
+                </div>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-img">
+                    <img src="{% static 'exam_app/images/electro.jpg' %}" alt="Электробус">
+                </div>
+                <div class="feature-text">
+                    <h3>Электробус</h3>
+                    <a href="#booking">Подробнее</a>
+                </div>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-img">
+                    <img src="{% static 'exam_app/images/tram.jpg' %}" alt="Трамвай">
+                </div>
+                <div class="feature-text">
+                    <h3>Трамвай</h3>
+                    <a href="#booking">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="third-block" id="booking">
+    <div class="container">
+        <h2>Оформление заявки</h2>
+        <div class="calling-wrapper fade-in">
+            <div class="calling">
+                <h3>Записаться на курс</h3>
+                <p>Выберите транспорт, дату и удобный формат оплаты</p>
+                
+                {% if user.is_authenticated and not user.is_staff %}
+                    <form method="post" action="{% url 'home' %}">
+                        {% csrf_token %}
+                        <div class="parameters">
+                            {% for field in form %}
+                                <div style="display:flex; flex-direction:column; gap:5px;">
+                                    <label>{{ field.label }}</label>
+                                    {{ field }}
+                                    {% if field.errors %}
+                                        <div style="color:red; font-size:14px;">{{ field.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <button type="submit" class="call btn-animated">ОТПРАВИТЬ ЗАЯВКУ</button>
+                    </form>
+                {% elif user.is_staff %}
+                    <p style="color:#7B1216; font-size: 20px;">Администраторы работают с заявками в <a href="{% url 'admin_panel' %}">Панели Управления</a>.</p>
+                {% else %}
+                    <p style="font-size: 20px;">Для оформления заявки необходимо <a href="{% url 'login' %}">войти</a> или <a href="{% url 'register' %}">зарегистрироваться</a>.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container fade-in">
+        <div class="success">
+            <div class="success-child">
+                <div class="num">10+</div>
+                <div class="lower-text">Лет опыта</div>
+            </div>
+            <div class="success-child">
+                <div class="num">5000+</div>
+                <div class="lower-text">Выпускников</div>
+            </div>
+            <div class="success-child">
+                <div class="num">3</div>
+                <div class="lower-text">Вида транспорта</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

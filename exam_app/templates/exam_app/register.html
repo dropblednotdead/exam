@@ -1,0 +1,27 @@
+{% extends 'exam_app/base.html' %}
+{% block title %}Регистрация | Пассажирам.РФ{% endblock %}
+
+{% block content %}
+<section style="display:flex; justify-content:center; padding: 60px 0;">
+    <div class="auth-block fade-in" style="width: 100%; max-width: 500px; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h2 style="color:#7B1216; text-align:center; font-weight: 200; font-size: 28px; margin-bottom: 20px;">Регистрация</h2>
+        <form method="post" id="reg-form">
+            {% csrf_token %}
+            {% for field in form %}
+                <div style="margin-bottom: 15px; display:flex; flex-direction:column;">
+                    <label style="margin-bottom: 5px; color:#777; font-size:18px;">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div style="color:red; font-size:14px; margin-top:5px;">{{ field.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="call btn-animated" style="margin-top:20px;">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+        </form>
+        <p style="text-align:center; margin-top: 20px; font-size:18px;">
+            Уже есть аккаунт? <a href="{% url 'login' %}" style="color:#7B1216;">Вход</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}
