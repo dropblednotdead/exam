@@ -4,19 +4,87 @@
 {% block content %}
 <section>
     <div class="container fade-in">
+        <style>
+            .admin-form-group select, .admin-form-group input, .status-select {
+                padding: 10px 15px;
+                border-radius: 8px;
+                border: 1px solid #ddd;
+                font-size: 16px;
+                height: 44px;
+                color: #333;
+                background: white;
+                min-width: 200px;
+            }
+            .admin-btn {
+                background: #7B1216;
+                color: white;
+                border: none;
+                padding: 0 20px;
+                height: 44px;
+                border-radius: 8px;
+                font-size: 16px;
+                cursor: pointer;
+                transition: background 0.3s;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .admin-btn:hover {
+                background: #500a0d;
+            }
+            .admin-btn-outline {
+                background: transparent;
+                color: #7B1216;
+                border: 1px solid #7B1216;
+            }
+            .admin-btn-outline:hover {
+                background: #fdf0f0;
+            }
+            .admin-filter-form {
+                display: flex;
+                flex-direction: row;
+                gap: 20px;
+                flex-wrap: wrap;
+                align-items: flex-end;
+            }
+            .status-update-form {
+                display: flex;
+                flex-direction: row;
+                gap: 10px;
+                align-items: center;
+            }
+            @media (max-width: 768px) {
+                .admin-filter-form {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+                .admin-form-group select, .admin-form-group input, .status-select {
+                    width: 100%;
+                }
+                .admin-filter-form button, .admin-filter-form a {
+                    width: 100%;
+                    text-align: center;
+                }
+                .status-update-form {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+            }
+        </style>
         <h2 style="color:#7B1216; font-weight:200;">Панель администратора</h2>
 
         <!-- Фильтры и сортировка -->
         <div style="background:#f9f9f9; padding:20px; border-radius:8px; margin-bottom:30px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
-            <form method="get" style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-end;">
+            <form method="get" class="admin-filter-form">
                 {% for field in filter_form %}
-                    <div style="display:flex; flex-direction:column; gap:5px;">
+                    <div class="admin-form-group" style="display:flex; flex-direction:column; gap:5px;">
                         <label style="color:#777;">{{ field.label }}</label>
                         {{ field }}
                     </div>
                 {% endfor %}
-                <button type="submit" class="call btn-animated" style="height:44px; padding:0 20px; font-size:16px; width:auto; border-radius:8px;">Применить</button>
-                <a href="{% url 'admin_panel' %}" style="padding:10px 20px; border:1px solid #7B1216; color:#7B1216; text-decoration:none; border-radius:8px;">Сбросить</a>
+                <button type="submit" class="admin-btn btn-animated">Применить</button>
+                <a href="{% url 'admin_panel' %}" class="admin-btn admin-btn-outline btn-animated">Сбросить</a>
             </form>
         </div>
 
@@ -43,16 +111,16 @@
                     <hr style="border:none; border-top:1px solid #eee; margin:15px 0;">
 
                     <!-- Форма обновления статуса -->
-                    <form method="post" style="display:flex; gap:10px; align-items:center;">
+                    <form method="post" class="status-update-form">
                         {% csrf_token %}
                         <input type="hidden" name="booking_id" value="{{ req.id }}">
                         <label>Изменить статус:</label>
-                        <select name="status" class="input select" style="width:200px;">
+                        <select name="status" class="status-select">
                             <option value="new" {% if req.status == 'new' %}selected{% endif %}>Новая</option>
                             <option value="in_process" {% if req.status == 'in_process' %}selected{% endif %}>Идет обучение</option>
                             <option value="finished" {% if req.status == 'finished' %}selected{% endif %}>Обучение завершено</option>
                         </select>
-                        <button type="submit" class="call btn-animated" style="height:44px; padding:0 20px; font-size:16px; width:auto; border-radius:8px;">Сохранить</button>
+                        <button type="submit" class="admin-btn btn-animated">Сохранить</button>
                     </form>
                 </div>
             {% empty %}

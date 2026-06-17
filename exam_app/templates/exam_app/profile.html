@@ -5,6 +5,25 @@
 {% block content %}
 <section>
     <div class="container fade-in">
+        <style>
+            .review-form select, .review-form textarea {
+                width: 100%;
+                padding: 10px 15px;
+                border-radius: 8px;
+                border: 1px solid #ddd;
+                font-size: 16px;
+                color: #333;
+                box-sizing: border-box;
+                font-family: Arial, sans-serif;
+            }
+            .review-form select {
+                height: 44px;
+            }
+            .review-form textarea {
+                resize: vertical;
+                min-height: 80px;
+            }
+        </style>
         <h2 style="color:#7B1216; font-weight:200;">Личный кабинет: {{ user.profile.fio }}</h2>
         
         <!-- Слайдер -->
@@ -39,7 +58,7 @@
                     
                     {% if req.status == 'finished' %}
                         {% if not req.has_review %}
-                            <form method="post" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+                            <form method="post" class="review-form" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
                                 {% csrf_token %}
                                 <input type="hidden" name="booking_id" value="{{ req.id }}">
                                 <div>
@@ -50,7 +69,7 @@
                                     <label>Ваш отзыв:</label>
                                     {{ review_form.text }}
                                 </div>
-                                <button type="submit" class="call btn-animated" style="height:40px; font-size:18px; width:200px;">Оставить отзыв</button>
+                                <button type="submit" class="call btn-animated" style="height:52px; font-size:20px; width:100%; border-radius:8px;">Оставить отзыв</button>
                             </form>
                         {% else %}
                             <div style="background:#f9f9f9; padding:15px; border-left:4px solid #7B1216; border-radius:4px;">

@@ -29,6 +29,12 @@ class RegistrationForm(StyledFormMixin, forms.ModelForm):
             raise forms.ValidationError("Этот логин уже занят.")
         return username
 
+    def clean_fio(self):
+        fio = self.cleaned_data.get('fio', '').strip()
+        if not re.match(r'^[a-zA-Z]+\s+[a-zA-Z]+\s+[a-zA-Z]+$', fio):
+            raise forms.ValidationError("ФИО должно состоять ровно из трех слов на латинице.")
+        return fio
+
     def clean(self):
         cleaned_data = super().clean()
         password = cleaned_data.get("password")
@@ -69,6 +75,11 @@ class BookingForm(StyledFormMixin, forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields['transport'].empty_label = 'Выберите транспорт...'
+        
+        choices = self.fields['payment_method'].choices
+        self.fields['payment_method'].choices = [('', 'Выберите способ оплаты...')] + [c for c in choices if c[0] != '']
+
         self.fields['transport'].widget.attrs.update({'class': 'input select'})
         self.fields['payment_method'].widget.attrs.update({'class': 'input select'})
 
@@ -82,6 +93,11 @@ class ReviewForm(StyledFormMixin, forms.ModelForm):
             'text': forms.Textarea(attrs={'rows': 3}),
             'mark': forms.Select()
         }
+        
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        choices = self.fields['mark'].choices
+        self.fields['mark'].choices = [('', 'Выберите оценку...')] + [c for c in choices if c[0] != '']
 
 class AdminFilterForm(StyledFormMixin, forms.Form):
     status = forms.ChoiceField(

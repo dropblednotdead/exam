@@ -106,7 +106,7 @@
 
 @media (max-width: 576px) {
     .auth-section {
-        padding: 40px 0;
+        padding: 40px 16px;
     }
 
     .auth-container {
